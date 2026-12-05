@@ -1,0 +1,76 @@
+BIZASSIST AI - SAMPLE OUTPUTS FOR HACKATHON PRESENTATION
+
+1) BUSINESS REGISTRATION
+Input:
+Business name: Sri Lakshmi Traders
+Email: owner@example.com
+Password: BizAssist123
+Output: Business account created. Business dashboard opens.
+
+2) BUSINESS DASHBOARD
+Expected sample cards for a new business:
+Total products: 6
+Total orders: 0
+Pending customer orders: 0
+Payment balance: ₹0.00
+Modules: Inventory Management, Customer Enquiry Assistant, Order Management, Payment Tracking.
+
+3) INVENTORY MANAGEMENT
+| Product | Unit price | Opening stock |
+| Rice | ₹1,200/bag | 50 bags |
+| Wheat | ₹900/bag | 40 bags |
+| Sugar | ₹45/kg | 100 kg |
+| Cooking Oil | ₹150/litre | 60 litres |
+| Toor Dal | ₹140/kg | 35 kg |
+| Coffee Powder | ₹280/kg | 20 kg |
+Add product example: Basmati Rice, unit bags, price ₹1,500, stock 75.
+
+4) CUSTOMER ENQUIRY ASSISTANT
+Input: I need 20 bags of rice and 10 bags of wheat. Please deliver tomorrow.
+Output rows:
+Rice | 20 bags | ₹1,200 | ₹24,000 | Available
+Wheat | 10 bags | ₹900 | ₹9,000 | Available
+Delivery: Tomorrow
+Quotation total: ₹33,000
+After clicking Approve order & update stock: Order #1 created; Rice stock 30; Wheat stock 30.
+
+Other test inputs and totals:
+- I need 5 bags of wheat, 10 kg of sugar and 5 litres of cooking oil. -> ₹5,700
+- I want 5 bags of rice, 5 bags of wheat, 10 kg of toor dal and 5 kg of coffee powder. -> ₹13,300
+- I need 50 kg of sugar for my shop. -> ₹2,250
+- Please provide 10 kg of coffee powder and deliver tomorrow. -> ₹2,800
+- I need 100 bags of rice. -> Insufficient stock warning (only 50 bags available).
+
+5) CUSTOMER REGISTRATION / LOGIN
+Input:
+Name: Ananya Rao
+Email: customer@example.com
+Password: Customer123
+Output: Customer store page opens with products from registered business accounts.
+
+6) CUSTOMER PRODUCT ORDER
+Customer chooses Rice, quantity 2 bags, and clicks Place Order Request.
+Output: Request sent; Rice x 2; total ₹2,400; status Pending.
+
+7) OWNER ORDER MANAGEMENT
+Owner logs in and opens Order Management.
+Output: Customer Ananya Rao; Rice 2 bags; ₹2,400; Pending.
+Owner clicks Approve.
+Output: Status Approved; Rice stock reduces by 2 (50 to 48 if no earlier orders); payment record created for ₹2,400.
+If owner clicks Reject: status becomes Rejected and stock remains unchanged.
+
+8) CUSTOMER MY ORDERS
+Customer logs in and opens My Orders.
+Output: Order #... | Sri Lakshmi Traders | Rice 2 bags | ₹2,400 | Approved.
+
+9) PAYMENT TRACKING
+For the ₹2,400 order:
+Record ₹1,000 -> Paid ₹1,000; Balance ₹1,400; Status Partially Paid.
+Record ₹1,400 -> Paid ₹2,400; Balance ₹0; Status Paid.
+
+10) QUOTATION
+Owner opens View quotation from an approved order.
+Output: Business name, customer, order number, date, delivery, items, total and status.
+Click Print / Save as PDF and choose Save as PDF in the browser print dialog.
+
+Note: The order enquiry interpretation is currently rule-based, not a live Gemini AI connection. Payments are tracked manually; no money is transferred by the application.
